@@ -1,5 +1,7 @@
 # Institute OS: Website vs Institute OS
 
+**Live demo:** https://amitagent.github.io/institute-os-demo/
+
 An interactive walkthrough of [Institute OS](https://github.com/AmitAgent/institute-os), a multi-tenant management system for schools and coaching institutes.
 
 **Live page:** https://amitagent.github.io/institute-os-demo/
