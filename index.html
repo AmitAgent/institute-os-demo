@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website vs Institute OS</title>
+<meta name="claude:search" content="A sales demonstration of Institute OS, a management system for schools and coaching institutes, in Roman Hindi with an English switch. It shows real screens by role, three step-by-step workflows for fee collection, admission and attendance, an owner dashboard with labelled sample data, a website comparison and an honest list of what is ready, in development and planned. Dark navy and yellow.">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1424);--ink:light-dark(#17203a,#e8ecf5);--soft:light-dark(#4f586c,#b3bbcd);--navy:#13234b;--deep:#0b1530;--gold:#e0a72e;--goldtext:light-dark(#8a5d00,#f1c560);--line:light-dark(#d9dee8,#2a3552);--panel:light-dark(#f3f5f9,#162038);--sel:light-dark(#fff4d6,#2c2a1c);--ok:#2f7a3e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,"Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
+.band{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--soft);margin:10px 0 22px;max-width:46em;font-size:18px}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sample{display:inline-block;font-size:14px;font-weight:600;color:var(--goldtext);border:1.5px solid var(--gold);border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;border-bottom:3px solid var(--gold)}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:8px max(5vw,16px);max-width:none}
+.top b{font-size:18px;flex:none}
+.top nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.top nav a{flex:none;color:#d6dcec;text-decoration:none;padding:8px 10px;border-radius:8px;font-size:15px}
+.top nav a:hover{background:#1b2a52;color:#fff}
+.lang{display:flex;flex:none;border:1.5px solid #3a4a75;border-radius:999px;overflow:hidden}
+.lang button{border:0;background:transparent;color:#d6dcec;padding:6px 12px;min-height:40px;font-size:14px;font-weight:600}
+.lang button[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+@media(max-width:700px){.top nav{display:none}}
+</style>
+<div class="top">
+  <div class="wrap">
+    <b>Institute OS</b>
+    <nav aria-label="Sections">
+      <a href="#dashboard" data-en="Dashboard">Dashboard</a>
+      <a href="#farak" data-en="Difference">Farak</a>
+      <a href="#roles" data-en="By role">Kiska kya</a>
+      <a href="#workflows" data-en="Workflows">Kaam kaise hota hai</a>
+      <a href="#website" data-en="Your website">Website</a>
+      <a href="#fayde" data-en="Benefits">Fayde</a>
+      <a href="#status" data-en="What's ready">Kya taiyaar hai</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language"><button type="button" id="lhi" aria-pressed="true">Hinglish</button><button type="button" id="len" aria-pressed="false">English</button></div>
+  </div>
+</div>
+
+<style>
+.hero{background:var(--navy);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,4.8vw,54px);font-weight:800}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#d6dcec;font-size:18.5px;margin:18px 0 0;max-width:30em}
+.hero ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px}
+.hero li{padding-left:22px;position:relative;color:#e6eaf4}
+.hero li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:2px;background:var(--gold)}
+.frame{background:var(--deep);border-radius:14px;padding:10px 10px 0;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.frame .bar{display:flex;gap:6px;padding:0 4px 8px}.frame .bar i{width:9px;height:9px;border-radius:50%;background:#33405f}
+.frame img{border-radius:6px 6px 0 0;height:min(52vw,470px);width:100%;object-fit:cover;object-position:top}
+.frame figcaption{color:#aeb7cf;font-size:14px;padding:8px 4px 10px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.frame img{height:70vw}}
+</style>
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1 data-en="A website shows your institute. <span>Institute OS runs it.</span>">Website institute ko dikhati hai. <span>Institute OS institute ko chalata hai.</span></h1>
+      <p data-en="One online system for the daily work of schools and coaching institutes: admission, fees, attendance, exams, parents and students. It works on mobile and computer, in Hindi and English.">School aur coaching ka roz ka kaam ek online system mein: admission, fees, attendance, exam, parents aur students. Mobile aur computer dono par, Hindi aur English mein.</p>
+      <ul>
+        <li data-en="Owner, office, teacher, parent and student each get their own login.">Owner, office, teacher, parent, student: sabka apna login.</li>
+        <li data-en="Your existing website stays as it is.">Aapki purani website wahi rehti hai.</li>
+        <li data-en="Each institute's data is separate, with a daily encrypted backup.">Har institute ka data alag, roz encrypted backup ke saath.</li>
+      </ul>
+    </div>
+    <figure class="frame" style="margin:0"><div class="bar"><i></i><i></i><i></i></div><img src="img/dash.jpg" alt="Institute OS owner dashboard"><figcaption data-en="Real Institute OS screen · demo institute with sample data">Asli Institute OS screen · demo institute, sample data</figcaption></figure>
+  </div>
+</header>
+
+<style>
+.dash .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+.dash .shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.dash .shot img{width:100%}
+.kpis{display:grid;gap:12px}
+.kpi{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 12px}
+.kpi .n{grid-row:span 2;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700}
+.kpi b{font-size:14.5px;color:var(--soft);font-weight:600}
+.kpi strong{font-size:clamp(24px,2.6vw,32px);line-height:1.1}
+.kpi p{grid-column:2;margin:2px 0 0;font-size:14.5px;color:var(--soft)}
+.branches{margin-top:4px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+@media(max-width:900px){.dash .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band dash" id="dashboard">
+  <div class="wrap">
+    <div>
+      <h2 data-en="The owner sees the whole institute on one screen">Owner ek screen par poora institute dekhta hai</h2>
+      <p class="lead" data-en="Every number is counted from the records at that moment, nothing is estimated. Pick dates, a branch or a program to narrow it.">Har number usi waqt records se gina jaata hai, andaaza nahi. Date, branch ya program chun kar dekh sakte hain.</p>
+      <div class="shot"><img src="img/dash.jpg" alt="Owner dashboard with fees, students and attendance" loading="lazy"></div>
+    </div>
+    <div class="kpis">
+      <p style="margin:0" data-en="Demo institute, 1–25 Dec 2026 <span class='sample'>Sample data</span>">Demo institute, 1–25 Dec 2026 <span class="sample">Sample data</span></p>
+      <div class="kpi"><span class="n">1</span><b data-en="Total students">Kul students</b><strong>100</strong><p data-en="Active students, as of now.">Abhi ke active students.</p></div>
+      <div class="kpi"><span class="n">2</span><b data-en="Pending fees">Baaki fees</b><strong>₹1,97,625</strong><p data-en="Still to pay across 66 invoices; the list shows who and how much.">66 invoices par baaki; list mein naam aur rakam.</p></div>
+      <div class="kpi"><span class="n">3</span><b data-en="Fee collection">Fees aayi</b><strong>₹2,60,950</strong><p data-en="Collected in this period, from 85 payments.">Is period mein, 85 payments se.</p></div>
+      <div class="kpi"><span class="n">4</span><b data-en="Attendance overview">Attendance</b><strong>92%</strong><p data-en="Present or late, over 111 submitted class sessions.">Present ya late, 111 submitted class sessions mein.</p></div>
+      <div class="kpi"><span class="n">5</span><b data-en="Branches">Branches</b><strong>2</strong><p data-en="Each branch and program can be seen separately.">Har branch aur program alag se dekh sakte hain.</p></div>
+      <div class="branches"><img src="img/branches.jpg" alt="Branches list: Hansi Coaching Wing and Hansi Main Campus" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.farak{background:var(--panel)}
+.ctab{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.ctab .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.3fr);gap:14px;padding:14px 18px;border-top:1px solid var(--line);align-items:start}
+.ctab .row:first-child{border-top:0;background:var(--navy);color:#fff;font-weight:700;font-size:15.5px}
+.ctab .grp{padding:10px 18px;background:var(--panel);font-weight:700;color:var(--goldtext);border-top:1px solid var(--line);font-size:15px}
+.ctab b{font-size:16.5px}
+.ctab .w,.ctab .o{font-size:15.5px;display:flex;gap:8px;align-items:flex-start}
+.ctab .w{color:var(--soft)}
+.dot{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:2px}
+.dot.y{background:var(--ok);color:#fff}.dot.n{border:2px solid #9aa3b5;color:#9aa3b5}.dot.p{background:#e9dcbc;color:#6d4f0c}
+@media(max-width:760px){.ctab .row{grid-template-columns:1fr;gap:6px}.ctab .row:first-child{display:none}.ctab .w::before{content:attr(data-l);font-weight:700;color:var(--ink);flex:none;width:7.5em}.ctab .o::before{content:attr(data-l);font-weight:700;color:var(--ink);flex:none;width:7.5em}}
+</style>
+<section class="band farak" id="farak">
+  <div class="wrap">
+    <h2 data-en="Website or Institute OS: the real difference">Website aur Institute OS: asli farak</h2>
+    <p class="lead" data-en="A website is for being found. Institute OS is for the day's work. They do different jobs, so most institutes keep both.">Website pehchaan ke liye hai. Institute OS roz ke kaam ke liye. Dono alag kaam karte hain, isliye zyaadatar institutes dono rakhte hain.</p>
+    <div class="ctab" id="ctab"></div>
+  </div>
+</section>
+
+<style>
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.tabs button{flex:none;min-height:46px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:16px}
+.tabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.feats{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px}
+.feats button{flex:none;min-height:44px;padding:6px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);font-size:15.5px;font-weight:600}
+.feats button[aria-current=true]{background:var(--sel);border-color:var(--gold)}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:10px}
+.viewer .scr{height:min(72vh,640px);overflow:auto;background:#fff;border-right:1px solid var(--line)}
+.viewer .scr img{width:100%}
+.viewer .side{padding:20px;background:var(--panel);display:flex;flex-direction:column;gap:12px}
+.viewer h3{font-size:24px}
+.viewer .side p{margin:0;font-size:16px}.viewer .side p b{display:block;font-size:14px;color:var(--goldtext)}
+.viewer .nav{margin-top:auto;display:flex;gap:8px}
+.viewer .nav button{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:700}
+.hint{font-size:14px;color:var(--soft);margin-top:10px}
+@media(max-width:860px){.viewer{grid-template-columns:1fr}.viewer .scr{height:62vh;border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<section class="band" id="roles">
+  <div class="wrap">
+    <h2 data-en="Who does what: see the real screens">Kaun kya karta hai: asli screens dekhiye</h2>
+    <p class="lead" data-en="Pick a role, then a feature. Scroll inside the screen to see all of it.">Role chuniye, phir feature. Screen ke andar scroll karke poora dekhiye.</p>
+    <div class="tabs" role="tablist" id="rtabs"></div>
+    <div class="feats" id="rfeats"></div>
+    <div class="viewer">
+      <div class="scr" id="rscr"></div>
+      <div class="side"><h3 id="rtitle"></h3><div id="rtext"></div><div class="nav"><button type="button" id="rprev" data-en="Previous">Pichla</button><button type="button" id="rnext" data-en="Next">Agla</button></div></div>
+    </div>
+    <p class="hint" data-en="All screens are from Institute OS with a demo institute. Names, numbers and amounts are sample data.">Saari screens Institute OS ki hain, demo institute ke saath. Naam, number aur rakam sample data hain.</p>
+  </div>
+</section>
+
+<style>
+.wf{background:var(--panel)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px;counter-reset:s}
+.steps button{position:relative;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px 12px 52px;min-height:72px}
+.steps button::before{counter-increment:s;content:counter(s);position:absolute;left:12px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700}
+.steps button b{display:block;font-size:16px;line-height:1.25}
+.steps button span{display:block;font-size:14px;color:var(--soft);line-height:1.35;margin-top:2px}
+.steps button[aria-current=true]{border-color:var(--gold);background:var(--sel)}
+.steps button:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:8px;height:3px;background:var(--gold)}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps button::after{display:none}}
+</style>
+<section class="band wf" id="workflows">
+  <div class="wrap">
+    <h2 data-en="How the work actually happens: three everyday flows">Kaam kaise hota hai: roz ke teen kaam, step by step</h2>
+    <p class="lead" data-en="Choose a flow, then tap each step. Every step is a real Institute OS screen.">Kaam chuniye, phir har step dabaiye. Har step Institute OS ki asli screen hai.</p>
+    <div class="tabs" role="tablist" id="wtabs"></div>
+    <div class="steps" id="wsteps"></div>
+    <div class="viewer">
+      <div class="scr" id="wscr"></div>
+      <div class="side"><h3 id="wtitle"></h3><div id="wtext"></div><div class="nav"><button type="button" id="wprev" data-en="Previous step">Pichla step</button><button type="button" id="wnext" data-en="Next step">Agla step</button></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.keep .flow{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr) 54px minmax(0,1.2fr);align-items:center;gap:6px;margin-top:8px}
+.box{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:18px}
+.box h3{font-size:20px;margin-bottom:6px}.box p{margin:0;font-size:15.5px;color:var(--soft)}
+.box.os{background:var(--navy);border-color:var(--navy);color:#fff}.box.os p{color:#d6dcec}
+.btnmock{display:inline-block;margin-top:10px;background:var(--gold);color:var(--navy);font-weight:700;border-radius:8px;padding:6px 12px;font-size:14.5px}
+.arrow{height:4px;background:var(--gold);position:relative}
+.arrow::after{content:"";position:absolute;right:-2px;top:-7px;border:9px solid transparent;border-left:12px solid var(--gold)}
+.users{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.users span{background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:10px;font-weight:600;text-align:center}
+.keep ul{margin:22px 0 0;padding-left:22px;max-width:52em}.keep li{margin-bottom:6px}
+@media(max-width:860px){.keep .flow{grid-template-columns:1fr}.arrow{height:34px;width:4px;margin:0 auto}.arrow::after{right:auto;left:-7px;top:auto;bottom:-14px;border:9px solid transparent;border-top:12px solid var(--gold)}}
+</style>
+<section class="band keep" id="website">
+  <div class="wrap">
+    <h2 data-en="Your website stays as it is">Aapki website wahi rahegi</h2>
+    <p class="lead" data-en="You don't need to replace your website. One button is added to it, and Institute OS does the daily work behind it.">Website badalni nahi padti. Usmein bas ek button judta hai, aur Institute OS us ke peeche roz ka kaam karta hai.</p>
+    <div class="flow">
+      <div class="box"><h3 data-en="Your website">Aapki website</h3><p data-en="Name, courses, photos, contact. Unchanged.">Naam, courses, photos, contact. Jaisi hai waisi.</p><span class="btnmock" data-en="Parent / Student login">Parent / Student login</span></div>
+      <div class="arrow" aria-hidden="true"></div>
+      <div class="box os"><h3>Institute OS</h3><p data-en="At an address like portal.yourinstitute.com, with your name and logo.">portal.aapkainstitute.com jaise address par, aapke naam aur logo ke saath.</p></div>
+      <div class="arrow" aria-hidden="true"></div>
+      <div class="users"><span>Owner</span><span>Office</span><span>Teacher</span><span>Parent</span><span>Student</span><span data-en="Daily backup">Roz backup</span></div>
+    </div>
+    <ul>
+      <li data-en="No second hosting bill for the website: your current website and domain continue.">Website ke liye doosra hosting bill nahi: aapki purani website aur domain chalte rahenge.</li>
+      <li data-en="If you already have a mobile app, a button in it can open Institute OS the same way.">Agar aapka mobile app pehle se hai, toh usmein bhi ek button se Institute OS khul sakta hai.</li>
+      <li data-en="No website? Institute OS has a simple public page with programs, branches and an admission form.">Website nahi hai? Institute OS mein programs, branches aur admission form wala simple public page bhi hai.</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.fayde{background:var(--navy);color:#fff}
+.fayde .lead{color:#d6dcec}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.bgrid div{background:#1b2d5c;border-radius:12px;padding:16px 18px;border-top:4px solid var(--gold)}
+.bgrid h3{font-size:19px;margin-bottom:6px}
+.bgrid p{margin:0;color:#d6dcec;font-size:15.5px}
+.fayde small{display:block;margin-top:18px;color:#aeb7cf;font-size:14.5px;max-width:52em}
+</style>
+<section class="band fayde" id="fayde">
+  <div class="wrap">
+    <h2 data-en="How it can help the institute">Institute ko kaise madad mil sakti hai</h2>
+    <p class="lead" data-en="What changes in the daily work when records move from registers to one system.">Jab records register se ek system mein aate hain, toh roz ke kaam mein kya badalta hai.</p>
+    <div class="bgrid">
+      <div><h3 data-en="Less manual record-keeping">Kam haath ka record</h3><p data-en="Attendance, fees and marks are entered once; totals, receipts and reports are made from them.">Attendance, fees aur marks ek baar daale jaate hain; total, receipt aur report unhi se bante hain.</p></div>
+      <div><h3 data-en="Organised fee tracking">Fees ka saaf hisaab</h3><p data-en="Every invoice, payment and balance in one place, with a list of who still has to pay.">Har invoice, payment aur baaki rakam ek jagah, kis ki fees baaki hai uski list ke saath.</p></div>
+      <div><h3 data-en="Teachers and office in step">Teacher aur office ek saath</h3><p data-en="The office sees attendance and marks as soon as teachers submit them, without asking.">Teacher jaise hi attendance ya marks submit karta hai, office ko bina poochhe dikh jaata hai.</p></div>
+      <div><h3 data-en="Student records at hand">Student ka record turant</h3><p data-en="Details, class, guardians, fees and results open from one student page.">Details, class, guardians, fees aur result ek hi student page se.</p></div>
+      <div><h3 data-en="Better parent communication">Parents se behtar baat</h3><p data-en="Parents check attendance, fees, results and notices themselves, and can send requests.">Parents khud attendance, fees, result aur notices dekhte hain, aur request bhej sakte hain.</p></div>
+    </div>
+    <small data-en="How much time or money an institute saves depends on how it uses the system. We don't promise fixed savings; we suggest measuring before and after.">Kitna samay ya paisa bachega, yeh institute ke istemal par nirbhar hai. Hum koi tay bachat ka waada nahi karte; pehle aur baad mein naap kar dekhna sabse sahi hai.</small>
+  </div>
+</section>
+
+<style>
+.status .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.col{border:1.5px solid var(--line);border-radius:14px;padding:18px}
+.col h3{font-size:21px;display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.col h3 i{width:14px;height:14px;border-radius:50%;flex:none}
+.col .sub{margin:0 0 10px;font-size:14.5px;color:var(--soft)}
+.col ul{margin:0;padding-left:20px}.col li{margin-bottom:5px;font-size:15.5px}
+.col.ready{border-color:var(--ok)}.col.ready h3 i{background:var(--ok)}
+.col.dev{border-color:var(--gold)}.col.dev h3 i{background:var(--gold)}
+.col.plan h3 i{background:#9aa3b5}
+.addon{margin-top:18px;border:1.5px dashed var(--line);border-radius:14px;padding:18px;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px}
+.addon h3{font-size:20px}.addon p{margin:0;font-size:15.5px;color:var(--soft)}
+@media(max-width:900px){.status .cols{grid-template-columns:1fr}.addon{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+</style>
+<section class="band status" id="status">
+  <div class="wrap">
+    <h2 data-en="What is ready, and what is not yet">Kya taiyaar hai, aur kya abhi nahi</h2>
+    <p class="lead" data-en="An honest list, so nobody is promised something that isn't built.">Saaf list, taaki kisi se aisa waada na ho jo abhi bana nahi hai.</p>
+    <div class="cols">
+      <div class="col ready"><h3><i></i><span data-en="Available and working">Taiyaar aur chal raha hai</span></h3><p class="sub" data-en="Built and tested on a demo institute.">Bana hua, demo institute par test kiya hua.</p><ul id="sready"></ul></div>
+      <div class="col dev"><h3><i></i><span data-en="In development or setup">Ban raha hai / setup baaki</span></h3><p class="sub" data-en="Needed before or during the first real institutes.">Pehle asli institutes se pehle ya saath mein.</p><ul id="sdev"></ul></div>
+      <div class="col plan"><h3><i></i><span data-en="Planned for later">Aage ka plan</span></h3><p class="sub" data-en="Not built yet. Don't promise these yet.">Abhi bana nahi. Inka waada abhi nahi.</p><ul id="splan"></ul></div>
+    </div>
+    <div class="addon"><h3 data-en="AI CarryON (optional add-on)">AI CarryON (alag, optional)</h3><p data-en="An extra educational capability for institutes that teach online: help during live classes, transcripts, notes and short videos. It is not part of the ERP, not needed for anything above, and is switched on only if the institute wants it.">Online padhane wale institutes ke liye ek alag educational suvidha: live class mein madad, transcript, notes aur short videos. Yeh ERP ka hissa nahi hai, upar ki kisi cheez ke liye zaroori nahi, aur sirf institute ke chahne par chalu hota hai.</p></div>
+  </div>
+</section>
+<footer class="band"><div class="wrap" data-en="Institute OS · Screens from a demo institute; names, numbers and amounts are sample data.">Institute OS · Screens demo institute ki hain; naam, number aur rakam sample data hain.</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let L='hi';
+const t=v=>Array.isArray(v)?(L==='en'?v[1]:v[0]):v;
+
+// Comparison: [group] or [task, website, websiteMark, os]
+const CMP=[
+ [['Pehchaan','Being found']],
+ [['Institute ki jaankari online','Institute information online'],['Naam, courses, photos dikhati hai.','Shows name, courses and photos.'],'y',['Simple public page bhi hai; aapki website ho toh wahi rakhiye.','Has a simple public page too; keep your website if you have one.']],
+ [['Admission enquiry','Admission enquiries'],['Form bhar kar email aata hai; follow-up yaad rakhna padta hai.','A form sends an email; follow-up is up to you.'],'p',['Har enquiry ka record, agla follow-up kab, admission tak.','Every enquiry recorded, with the next follow-up date, through to admission.']],
+ [['Roz ka kaam','Daily work']],
+ [['Fees aur receipt','Fees and receipts'],['Nahi kar sakti.','Can\'t do this.'],'n',['Payment record karte hi receipt, baaki rakam apne aap update.','A receipt as soon as a payment is recorded; the balance updates itself.']],
+ [['Baaki fees ki list','Pending fees list'],['Nahi kar sakti.','Can\'t do this.'],'n',['Kaun, kitna, kab se: ek list mein.','Who owes, how much, since when: in one list.']],
+ [['Attendance','Attendance'],['Nahi kar sakti.','Can\'t do this.'],'n',['Teacher phone par mark karta hai; ginti apne aap.','Teachers mark it on the phone; totals are counted for you.']],
+ [['Marks, result, report card','Marks, results, report cards'],['Nahi kar sakti.','Can\'t do this.'],'n',['Marks se grade aur total; check ke baad hi publish.','Grades and totals from the marks; published only after checking.']],
+ [['Staff, chhutti, substitute','Staff, leave, substitutes'],['Nahi kar sakti.','Can\'t do this.'],'n',['Leave request, approval aur class ka substitute.','Leave requests, approval and a substitute for the class.']],
+ [['Logon tak pahunch','Reaching people']],
+ [['Parent login','Parent login'],['Sabke liye ek jaise pages; koi login nahi.','The same pages for everyone; no login.'],'n',['Apne bachche ki attendance, fees, result, notices.','Their own child\'s attendance, fees, results and notices.']],
+ [['Student login','Student login'],['Nahi.','No.'],'n',['Timetable, homework aur practice questions.','Timetable, homework and practice questions.']],
+ [['Absent par parent ko message','Message parents when absent'],['Nahi kar sakti.','Can\'t do this.'],'n',['Absent bachon ke parents ko message (WhatsApp setup ke baad).','A message to parents of absent students (after WhatsApp setup).']],
+ [['Bharosa','Trust']],
+ [['Student data aur backup','Student data and backup'],['Student data hota hi nahi.','Holds no student data.'],'n',['Har institute ka alag data, roz encrypted backup.','Separate data per institute, daily encrypted backup.']],
+ [['Kaun kya dekh sakta hai','Who can see what'],['Sabko ek hi cheez dikhti hai.','Everyone sees the same thing.'],'n',['Teacher apni class, parent apna bachcha; har badlaav ka record.','Teachers their class, parents their child; every change recorded.']]
+];
+const MK={y:['y','✓'],p:['p','½'],n:['n','✕']};
+function drawCmp(){
+  const H=`<div class="row"><span>${esc(t(['Kaam','Job']))}</span><span>${esc(t(['Aam website','Ordinary website']))}</span><span>Institute OS</span></div>`;
+  $('ctab').innerHTML=H+CMP.map(r=>r.length===1?`<div class="grp">${esc(t(r[0]))}</div>`:
+   `<div class="row"><b>${esc(t(r[0]))}</b><span class="w" data-l="${esc(t(['Website','Website']))}"><span class="dot ${MK[r[2]][0]}" aria-hidden="true">${MK[r[2]][1]}</span>${esc(t(r[1]))}</span><span class="o" data-l="Institute OS"><span class="dot y" aria-hidden="true">✓</span>${esc(t(r[3]))}</span></div>`).join('');
+}
+
+// Roles: id, name, [img, title, what it shows, what changes]
+const R=[
+ {n:['Owner','Owner'],f:[
+  ['dash',['Dashboard','Dashboard'],['Fees, students, attendance aur WhatsApp ginti, abhi ke records se.','Fees, students, attendance and WhatsApp counts, from current records.'],['Register palatne ya staff se poochhne ki zaroorat kam.','Less need to go through registers or ask staff.']],
+  ['command',['Command Centre','Command Centre'],['Aaj kya dhyaan dena hai: absent, ruki fees, pending kaam.','What needs attention today: absences, unpaid fees, pending work.'],['Zaroori baatein ek list mein, seedha us screen tak link.','The important items in one list, each linking to its screen.']],
+  ['assistant',['Hindi mein poochiye','Ask in Hindi'],['"Kis ki fees baaki hai?" jaise sawal ka jawab, screen ke link ke saath.','Answers questions like "whose fees are pending?", with a link to the screen.'],['Report dhoondhne ki jagah seedha sawal.','Ask directly instead of hunting for a report.']],
+  ['feedef',['Baaki fees','Pending fees'],['Har student ka baaki aur overdue.','Each student\'s balance and overdue amount.'],['Copy mein naam dhoondhne ki jagah ek list.','One list instead of searching a notebook.']],
+  ['reports',['Monthly report','Monthly report'],['Mahine ka hisaab: fees, attendance, admission.','The month in one page: fees, attendance, admissions.'],['Mahine ke ant ka jod-tod kam.','Less end-of-month adding up.']],
+  ['approvals',['Approval','Approvals'],['Concession, refund jaise kaam owner ki haan ke baad.','Concessions and refunds go through only after the owner approves.'],['Bade faisle owner ke haath mein rehte hain.','Big decisions stay with the owner.']]]},
+ {n:['Office','Office'],f:[
+  ['enquiry',['Enquiry','Enquiries'],['Har poochtaachh, agla follow-up kab.','Every enquiry and its next follow-up date.'],['Diary ki jagah record jo bhoolta nahi.','A record that doesn\'t forget, instead of a diary.']],
+  ['profile',['Student profile','Student profile'],['Details, class, guardians, fees account ek page par.','Details, class, guardians and fee account on one page.'],['Alag files ki jagah ek page.','One page instead of separate files.']],
+  ['invoices',['Fee invoices','Fee invoices'],['Fee structure se invoice apne aap.','Invoices made from the fee structure.'],['Haath ke bill ki galti kam.','Fewer mistakes than hand-made bills.']],
+  ['payments',['Payments','Payments'],['Har payment, method aur reference ke saath.','Every payment with its method and reference.'],['Receipt book aur alag hisaab ki zaroorat kam.','Less need for a receipt book and separate accounts.']],
+  ['cashbook',['Cashbook','Cashbook'],['Fees, kharche aur refund, din-ba-din.','Fees, expenses and refunds, day by day.'],['Aaya-gaya ek jagah.','Money in and out in one place.']],
+  ['messages',['Messages','Messages'],['Absent, result, notice jaise messages ki settings.','Settings for absence, result and notice messages.'],['Har parent ko alag phone ki zaroorat kam.','Less need to phone each parent.']],
+  ['meetings',['Parent-teacher meeting','Parent-teacher meetings'],['Din banaiye; parents khud slot chunte hain.','Create a day; parents pick their own slot.'],['Phone par time tay karna kam.','Less time fixing slots by phone.']]]},
+ {n:['Teacher','Teacher'],f:[
+  ['attendance',['Attendance','Attendance'],['Present, absent, late tick karke submit.','Tick present, absent or late, then submit.'],['Register aur jod ki jagah ek tap.','A tap instead of a register and totals.']],
+  ['marks',['Marks aur result','Marks and results'],['Marks se grade aur total; check ke baad publish.','Grades and totals from marks; publish after checking.'],['Ek baar likha, har jagah use.','Entered once, used everywhere.']],
+  ['analysis',['Result analysis','Result analysis'],['Subject-wise average, sabse kam aur zyada.','Subject averages, lowest and highest.'],['Class kahan kamzor hai, saaf dikhta hai.','Shows clearly where the class is weak.']],
+  ['reportcards',['Report cards','Report cards'],['Class ke saare report cards, print ke liye.','All report cards for a class, ready to print.'],['Har card haath se banane ki zaroorat nahi.','No need to make each card by hand.']],
+  ['homework',['Homework','Homework'],['Class ko homework; parent aur student dono dekhte hain.','Homework for the class; parents and students both see it.'],['Board se chhoot jaane wala kaam kam.','Less homework missed from the board.']],
+  ['lesson',['Aaj kya padhaya','Today\'s lesson'],['30 second ka record; teacher ka likha jaisa ka taisa.','A 30-second record; the teacher\'s words kept as written.'],['Kya padhaya, uska record rehta hai.','A record of what was taught.']],
+  ['activity',['Practice questions','Practice questions'],['Sawal, jawab, hint aur galti par salah.','Questions, answers, hints and feedback on mistakes.'],['Teacher ki haan ke baad hi bachon tak.','Reaches students only after the teacher approves.']]]},
+ {n:['Parent','Parent'],f:[
+  ['t4',['Attendance','Attendance'],['Har din ki attendance, class ke saath.','Each day\'s attendance, with the class.'],['Institute aakar poochhne ki zaroorat kam.','Less need to visit and ask.']],
+  ['pfees',['Fees','Fees'],['Bachche ki fees, payments aur receipts.','The child\'s fees, payments and receipts.'],['Receipt sambhal kar rakhne ki zaroorat kam.','Less need to keep paper receipts.']],
+  ['presults',['Result','Results'],['Publish hote hi marks, grade aur total.','Marks, grade and total once published.'],['Report card ka intezaar kam.','Less waiting for the report card.']],
+  ['pnotices',['Notices','Notices'],['Chhutti, exam, PTM ki khabar.','Holidays, exams and meetings.'],['Bachche ke haath sandesh kho jaane ka dar kam.','Less risk of a message getting lost.']]]},
+ {n:['Student','Student'],f:[
+  ['student',['Mera din','My day'],['Aaj ki classes, login karte hi.','Today\'s classes as soon as they log in.'],['Timetable yaad rakhne ki zaroorat kam.','Less to remember.']],
+  ['stimetable',['Timetable','Timetable'],['Poore hafte ki classes.','The whole week\'s classes.'],['Kaagaz kho jaane ka dar nahi.','No paper to lose.']],
+  ['shomework',['Homework','Homework'],['Teacher ka diya homework aur resources.','Homework and resources from teachers.'],['Ghar par kya karna hai, saaf.','Clear what to do at home.']],
+  ['practice',['Practice','Practice'],['Teacher ke approved sawal aur hint; jawab teacher ke paas.','Teacher-approved questions and hints; answers stay with the teacher.'],['Padhaya hua ghar par dohraana aasaan.','Easier to revise at home.']]]}
+];
+let ri=0,fi=0;
+function drawRoles(){
+  $('rtabs').innerHTML=R.map((r,i)=>`<button type="button" role="tab" aria-selected="${i===ri}" data-i="${i}">${esc(t(r.n))}</button>`).join('');
+  $('rfeats').innerHTML=R[ri].f.map((f,i)=>`<button type="button" aria-current="${i===fi}" data-i="${i}">${esc(t(f[1]))}</button>`).join('');
+  const f=R[ri].f[fi];$('rscr').scrollTop=0;
+  $('rscr').innerHTML=`<img src="img/${f[0]}.jpg" alt="${esc(t(f[1]))}">`;
+  $('rtitle').textContent=t(f[1]);
+  $('rtext').innerHTML=`<p><b>${esc(t(['Screen par','On screen']))}</b>${esc(t(f[2]))}</p><p><b>${esc(t(['Kya badalta hai','What changes']))}</b>${esc(t(f[3]))}</p>`;
+}
+$('rtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ri=+b.dataset.i;fi=0;drawRoles()}});
+$('rtabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ri=(ri+(e.key==='ArrowRight'?1:R.length-1))%R.length;fi=0;drawRoles();$('rtabs').children[ri].focus()}});
+$('rfeats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){fi=+b.dataset.i;drawRoles()}});
+$('rnext').addEventListener('click',()=>{if(fi<R[ri].f.length-1)fi++;else{ri=(ri+1)%R.length;fi=0}drawRoles()});
+$('rprev').addEventListener('click',()=>{if(fi>0)fi--;else{ri=(ri+R.length-1)%R.length;fi=R[ri].f.length-1}drawRoles()});
+
+// Workflows
+const W=[
+ {n:['Fees jama karna','Fee collection'],s:[
+  ['f1',['Student chunein','Select the student'],['Naam se dhoondhiye.','Search by name.'],['Students list mein naam likh kar student kholiye.','Type the name in the students list and open the student.']],
+  ['f2',['Baaki fees dekhein','See what is pending'],['Invoiced, paid, balance due.','Invoiced, paid, balance due.'],['Fee account mein kitna bana, kitna aaya aur kitna baaki hai, saaf dikhta hai. Yahan ₹10,000 baaki hai (sample).','The fee account shows what was billed, paid and still due. Here ₹10,000 is due (sample).']],
+  ['f3',['Payment likhein','Record the payment'],['Rakam, tareeka, reference.','Amount, method, reference.'],['Rakam, kaise mila (cash, UPI, bank) aur UPI reference daal kar "Record payment". Rakam invoice par apne aap lagti hai.','Enter the amount, how it was paid (cash, UPI, bank) and the reference, then "Record payment". It is applied to the invoices automatically.']],
+  ['f4',['Receipt','Receipt'],['Number ke saath PDF receipt.','Numbered PDF receipt.'],['Receipt number ke saath PDF receipt download hoti hai; parent ko WhatsApp par bhi bheji ja sakti hai (WhatsApp setup ke baad).','A numbered PDF receipt is ready to download, and can be sent to the parent on WhatsApp (after WhatsApp setup).']]]},
+ {n:['Admission','Student admission'],s:[
+  ['a1',['Enquiry','Admission enquiry'],['Poochtaachh aur follow-up.','Enquiry and follow-up.'],['Website form ya office se aayi har enquiry, agle follow-up ki date ke saath.','Every enquiry from the website form or the office, with its next follow-up date.']],
+  ['a2',['Registration','Student registration'],['Application aur documents.','Application and documents.'],['Bachche aur guardian ki details, branch aur program, documents ki jaanch; duplicate student ki check bhi.','Child and guardian details, branch and program, documents checked, and a check for duplicate students.']],
+  ['a3',['Enrolment','Enrolment'],['Approve, phir enrolled.','Approved, then enrolled.'],['Approve hone par student enrolled ho jaata hai aur admission number milta hai.','Once approved, the student is enrolled and gets an admission number.']],
+  ['a4',['Fee setup','Fee setup'],['Fee structure lagta hai.','Fee structure applies.'],['Program ke fee structure (jaise tuition har mahine, admission ek baar) se fees banti hai.','Fees come from the program\'s fee structure, such as monthly tuition and a one-time admission fee.']]]},
+ {n:['Attendance','Attendance'],s:[
+  ['t1',['Teacher login','Teacher login'],['Apne email aur password se.','With their own email and password.'],['Har teacher ka apna login; woh sirf apni classes dekhta hai.','Each teacher has their own login and sees only their own classes.']],
+  ['t2',['Class chunein','Select the class'],['Aaj ki classes ki list.','Today\'s classes.'],['Attendance page par teacher ki aaj ki classes aur pehle submit hui attendance dikhti hai.','The attendance page lists the teacher\'s classes today and attendance already submitted.']],
+  ['t3',['Attendance lagayein','Mark attendance'],['Present, absent, late.','Present, absent, late.'],['Har bachche ke aage present, absent ya late; submit karte hi ginti ho jaati hai.','Present, absent or late for each child; totals are counted on submit.']],
+  ['t4',['Parent dekhte hain','Parent access'],['Parent portal mein.','In the parent portal.'],['Parent apne bachche ki har din ki attendance dekhta hai; absent par message (WhatsApp setup ke baad).','Parents see their child\'s attendance for each day; a message on absence (after WhatsApp setup).']]]}
+];
+let wi=0,si=0;
+function drawWf(){
+  $('wtabs').innerHTML=W.map((w,i)=>`<button type="button" role="tab" aria-selected="${i===wi}" data-i="${i}">${esc(t(w.n))}</button>`).join('');
+  $('wsteps').innerHTML=W[wi].s.map((s,i)=>`<button type="button" aria-current="${i===si}" data-i="${i}"><b>${esc(t(s[1]))}</b><span>${esc(t(s[2]))}</span></button>`).join('');
+  const s=W[wi].s[si];$('wscr').scrollTop=0;
+  $('wscr').innerHTML=`<img src="img/${s[0]}.jpg" alt="${esc(t(s[1]))}">`;
+  $('wtitle').textContent=`${si+1}. ${t(s[1])}`;
+  $('wtext').innerHTML=`<p>${esc(t(s[3]))}</p>`;
+  $('wprev').disabled=si===0;$('wnext').disabled=si===W[wi].s.length-1;
+}
+$('wtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){wi=+b.dataset.i;si=0;drawWf()}});
+$('wsteps').addEventListener('click',e=>{const b=e.target.closest('button');if(b){si=+b.dataset.i;drawWf()}});
+$('wnext').addEventListener('click',()=>{if(si<W[wi].s.length-1){si++;drawWf()}});
+$('wprev').addEventListener('click',()=>{if(si>0){si--;drawWf()}});
+
+// Status
+const S={
+ sready:[['Enquiry, admission, students aur guardians','Enquiries, admission, students and guardians'],['Classes, sections, coaching batches, timetable','Classes, sections, coaching batches, timetable'],['Fees: invoice, payment, receipt, baaki list, refund, concession, cashbook','Fees: invoices, payments, receipts, pending list, refunds, concessions, cashbook'],['Attendance (students aur staff), leave, substitute','Attendance (students and staff), leave, substitutes'],['Exam, marks, result, report card, analysis','Exams, marks, results, report cards, analysis'],['Parent portal aur student portal','Parent portal and student portal'],['Owner dashboard, Command Centre, reports, Hindi assistant','Owner dashboard, Command Centre, reports, Hindi assistant'],['Notices, requests, parent-teacher meeting','Notices, requests, parent-teacher meetings'],['Lesson record, practice questions (institute ki marzi se chalu)','Lesson records and practice questions (switched on by the institute)'],['Certificates, ID card, inventory, visitor aur pickup record','Certificates, ID cards, inventory, visitor and pickup records'],['Har institute ka alag database, roz encrypted backup, two-step login','A separate database per institute, daily encrypted backup, two-step sign-in'],['Har institute ka apna naam, logo, rang aur website template (school, coaching, modern)','Each institute\'s own name, logo, colours and website template (school, coaching, modern)']],
+ sdev:[['Pehle asli institute ke saath trial (pilot)','A trial (pilot) with the first real institute'],['Asli server par go-live, nightly backup aur off-site copy','Go-live on the real server, with nightly backup and an off-site copy'],['WhatsApp messages asli bhejna (Meta approval ke baad)','Sending real WhatsApp messages (after Meta approval)'],['Online fee payment: code taiyaar, institute ke apne Razorpay account ke saath try baaki','Online fee payment: code ready, still to try with the institute\'s own Razorpay account']],
+ splan:[['Excel se purane students ek saath daalna','Importing existing students from Excel in one go'],['Play Store par mobile app','A mobile app on the Play Store'],['Institute ke apne app ke saath ek hi login','Single sign-on with an institute\'s own app']]
+};
+function drawStatus(){for(const k in S)$(k).innerHTML=S[k].map(x=>`<li>${esc(t(x))}</li>`).join('')}
+
+// Language
+const stat=[...document.querySelectorAll('[data-en]')];
+stat.forEach(e=>e.dataset.hi=e.innerHTML);
+function lang(l){L=l;
+  stat.forEach(e=>{e.innerHTML=l==='en'?e.dataset.en:e.dataset.hi});
+  document.documentElement.lang=l==='en'?'en':'hi-Latn';
+  $('lhi').setAttribute('aria-pressed',l==='hi');$('len').setAttribute('aria-pressed',l==='en');
+  drawCmp();drawRoles();drawWf();drawStatus();
+  try{localStorage.setItem('ios-lang',l)}catch(e){}
+}
+$('lhi').addEventListener('click',()=>lang('hi'));$('len').addEventListener('click',()=>lang('en'));
+let saved='hi';try{saved=localStorage.getItem('ios-lang')||'hi'}catch(e){}
+lang(saved==='en'?'en':'hi');
+}
+</script>
+</body>
+</html>
